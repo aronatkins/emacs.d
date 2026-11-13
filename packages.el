@@ -64,7 +64,7 @@
  'reveal-in-osx-finder
  'rust-mode
  'sql-indent
- ;; Installed via use-package :vc in aron-init.el until Emacs 31 fix released.
+ ;; vendored in site-lisp.
  ;; 'templ-ts-mode
  'visual-fill-column
  'volatile-highlights

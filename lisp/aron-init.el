@@ -441,15 +441,9 @@ directory outside the project does not match."
   :init
   (aron/ensure-treesit-grammar 'just))
 
-;; The MELPA release (20250223) uses go-ts-mode and js-ts-mode internals
-;; that Emacs 31 changed, so opening a .templ file fails.  Fixed by an
-;; unmerged PR: https://github.com/danderson/templ-ts-mode/pull/12
-;; TODO: once released, restore `:ensure t' here and in packages.el, then
-;; `M-x package-delete' the vc copy.
+;; vendored in site-lisp.
 (use-package templ-ts-mode
-  :vc (:url "https://github.com/brtholomy/templ-ts-mode"
-       :branch "emacs31"
-       :rev :newest)
+  :ensure nil
   :after go-ts-mode
   :mode "\\.templ\\'"
   :preface
