@@ -510,7 +510,17 @@ connected, so `default-directory' locates the right module."
                        `((python-mode python-ts-mode) . (,pylsp)))
         (warn "Python language server not found: %s" pylsp)))))
 
-(use-package project)
+(use-package project
+  :config
+  ;; replace vc-dir from the default set of switch commands with magit.
+  (setq project-switch-commands
+        '((project-find-file "Find file")
+          (project-find-regexp "Find regexp")
+          (project-find-dir "Find dir")
+          (magit-project-status "Magit" ?m)
+          (project-eshell "Eshell")
+          (project-any-command "Other")))
+  (keymap-set project-prefix-map "m" #'magit-project-status))
 
 ;; note: https://github.com/weijiangan/flycheck-golangci-lint/issues/24
 ;; note: https://github.com/weijiangan/flycheck-golangci-lint/issues/28
